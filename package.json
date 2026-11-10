@@ -1,0 +1,35 @@
+{
+  "name": "proxycheckup",
+  "version": "0.1.0",
+  "description": "One-command static health check for proxy environment variables and config files — zero network, zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "ecoreal <ecoreal@users.noreply.github.com>",
+  "bin": {
+    "proxycheckup": "bin/proxycheckup.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "proxy",
+    "http-proxy",
+    "https-proxy",
+    "no-proxy",
+    "npmrc",
+    "gitconfig",
+    "health-check",
+    "cli",
+    "offline"
+  ]
+}

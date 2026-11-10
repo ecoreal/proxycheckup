@@ -1,0 +1,49 @@
+name: Feature request
+description: Suggest a new check, option or report improvement.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before proposing, keep the project's two hard constraints in mind
+        (see [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md)):
+        1. **No network, ever** — everything must be derivable from the environment
+           and config files already present.
+        2. **Zero dependencies** — Node standard library only.
+
+        Features that would require an HTTP request, a subprocess or a new runtime
+        dependency are almost certainly out of scope; the roadmap issue is the
+        better place to discuss them.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What proxy misconfiguration goes undetected today, or what workflow is harder than it should be?
+      placeholder: |
+        Example: "When MY_TOOL_PROXY is set alongside HTTP_PROXY, nothing warns that they
+        disagree" — or — "I want to run the check over several projects at once".
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should the CLI do, concretely? Include the command line and (if applicable) the report rows or JSON shape you would expect.
+      placeholder: |
+        npx proxycheckup --some-flag …
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and workarounds
+      description: Existing options, scripts or other tools that partially cover this — and why they fall short.
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      description: Confirm the idea keeps the project's guarantees.
+      options:
+        - label: This feature can be implemented without any network access.
+        - label: This feature can be implemented with zero runtime dependencies (Node stdlib only).
+        - label: I searched existing issues (open and closed) for this request.

@@ -1,0 +1,78 @@
+name: Bug report
+description: A check is wrong, the CLI crashes, or the report misleads.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. `proxycheckup` is a static, offline checker —
+        it never sends a network request, and it only reads the config paths you
+        point it at. Please redact real hostnames, internal URLs and credentials
+        before pasting anything here.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect the report to say, and what did it actually say?
+      placeholder: A clear description of the wrong or missing behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: |
+        The exact environment and command, e.g.:
+        - the proxy env vars (`env | grep -i proxy`, redacted)
+        - the relevant `.npmrc` / `.git/config` lines (proxy keys only; remove tokens)
+        - the exact `proxycheckup` invocation
+        If you can, add `--json` to the command — its output is stable and diff-friendly.
+      placeholder: |
+        export HTTP_PROXY=…
+        export NO_PROXY=…
+        npx proxycheckup --json
+    validations:
+      required: true
+  - type: textarea
+    id: actual-output
+    attributes:
+      label: Actual output
+      description: Paste the report (text or JSON), with sensitive values redacted.
+      render: console
+    validations:
+      required: true
+  - type: input
+    id: pcu-version
+    attributes:
+      label: proxycheckup version
+      description: Output of `npx proxycheckup --version` (or `node bin/proxycheckup.js --version`).
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: node-version
+    attributes:
+      label: Node version
+      description: Output of `node --version`.
+      placeholder: v24.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other (or CI runner — specify in Reproduction)
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues (open and closed) for a similar report.
+        - label: I removed credentials, auth tokens and internal hostnames from everything I pasted.
+        - label: The behavior persists with the latest published version of proxycheckup.
