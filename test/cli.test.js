@@ -46,11 +46,13 @@ test('--version prints the package version', () => {
   assert.equal(r.stdout.trim(), '0.1.0');
 });
 
-test('--json: env double-write and bad NO_PROXY → fail finding, stable structure, exit 1', () => {
+// Windows environment variables are case-insensitive, so HTTP_PROXY and
+// http_proxy cannot coexist there; the double-write path itself is covered by
+// checks.test.js. Here a missing scheme supplies the fail-level finding on every OS.
+test('--json: a missing scheme and a bad NO_PROXY → fail finding, stable structure, exit 1', () => {
   const dir = tempDir();
   const r = run(['--json', '--node-version', '24.1.0', '--config', dir], {
-    HTTP_PROXY: 'http://a:1',
-    http_proxy: 'http://b:2',
+    HTTPS_PROXY: 'a:1',
     NO_PROXY: 'localhost,!!',
   });
   assert.equal(r.status, 1);
@@ -60,9 +62,9 @@ test('--json: env double-write and bad NO_PROXY → fail finding, stable structu
   assert.equal(report.version, '0.1.0');
   assert.equal(report.node.version, '24.1.0');
   const ids = report.findings.map((f) => f.id);
-  assert.ok(ids.includes('env.case-mismatch'));
+  assert.ok(ids.includes('env.missing-scheme'));
   assert.ok(ids.includes('noproxy.invalid-entry'));
-  assert.ok(ids.indexOf('env.case-mismatch') < ids.indexOf('noproxy.invalid-entry')); // fixed check order
+  assert.ok(ids.indexOf('env.missing-scheme') < ids.indexOf('noproxy.invalid-entry')); // fixed check order
   assert.equal(report.summary.fail, 1);
   assert.equal(report.summary.warn, 1);
   assert.equal(report.summary.exitCode, 1);
@@ -125,8 +127,17 @@ test('invalid --node-version exits 2', () => {
 
 test('text mode prints all three severity levels when issues exist', () => {
   const dir = tempDir();
-  const r = run(['--node-version', '20.19.0', '--config', dir], { HTTP_PROXY: 'http://a:1', http_proxy: 'http://b:2' });
+  const r = run(['--node-version', '20.19.0', '--config', dir], { HTTPS_PROXY: 'a:1', NO_PROXY: '!!' });
   assert.equal(r.status, 1);
   for (const icon of ['✔', '⚠', '✘']) assert.ok(r.stdout.includes(icon));
   assert.match(r.stdout, /Summary: /);
+});
+
+test('--json: env double-write → fail finding and exit 1', { skip: process.platform === 'win32' && 'Windows environment variables are case-insensitive' }, () => {
+  const dir = tempDir();
+  const r = run(['--json', '--config', dir], { HTTP_PROXY: 'http://a:1', http_proxy: 'http://b:2' });
+  assert.equal(r.status, 1);
+  const report = JSON.parse(r.stdout);
+  assert.ok(report.findings.some((f) => f.id === 'env.case-mismatch'));
+  assert.equal(report.summary.fail, 1);
 });
