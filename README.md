@@ -16,6 +16,8 @@ English | [简体中文](README.zh-CN.md)
 
 `proxycheckup` looks at the proxy configuration your shell and your project already carry — environment variables (`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, `NO_PROXY`, any case), `.npmrc` and `.git/config` — and reports what disagrees with what. It is a static checker: it never opens a socket, never runs `git`, and never reads anything outside the paths you point it at.
 
+<img src="docs/demo.gif" alt="Terminal recording: proxycheckup checks HTTPS_PROXY, NO_PROXY, .npmrc and the git http.proxy against each other and reports three warnings with fixes" width="100%">
+
 ## Why
 
 Proxy misconfiguration rarely fails loudly. It fails quietly: `HTTP_PROXY` and `http_proxy` set to different endpoints, a proxy URL missing its scheme, an `https://` prefix on an endpoint that does not serve TLS, `.npmrc` and the environment pointing at different proxies, a `NO_PROXY` entry that tools silently ignore, or a Node version whose built-in `fetch` simply does not read proxy variables. `proxycheckup` surfaces all of that in one offline command, as a pass/warn/fail checklist.
