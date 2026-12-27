@@ -36,13 +36,13 @@ This table describes each tool's scope as its own project documents it; it is fo
 
 ```sh
 # run once, without installing:
-npx proxycheckup
+npx github:ecoreal/proxycheckup   # straight from Git — works today
 ```
 
 or install globally, or run straight from a checkout:
 
 ```sh
-npm install -g proxycheckup   # adds a `proxycheckup` command
+npm install -g github:ecoreal/proxycheckup   # adds a `proxycheckup` command
 node bin/proxycheckup.js      # from a git checkout
 ```
 

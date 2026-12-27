@@ -36,13 +36,13 @@
 
 ```sh
 # 不安装直接运行：
-npx proxycheckup
+npx github:ecoreal/proxycheckup   # straight from Git — works today
 ```
 
 也可以全局安装，或在源码目录中直接运行：
 
 ```sh
-npm install -g proxycheckup   # 提供 `proxycheckup` 命令
+npm install -g github:ecoreal/proxycheckup   # 提供 `proxycheckup` 命令
 node bin/proxycheckup.js      # 在 git 检出目录中运行
 ```
 
